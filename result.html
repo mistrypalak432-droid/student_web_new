@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Your Result</h2>
+    <p id="score"></p>
+    <p id="exercise"></p>
+    <a href="index.html"><button>Back Home</button></a>
+</div>
+
+<script>
+    const type = localStorage.getItem("quizType");
+    const score = localStorage.getItem("quizScore");
+
+    document.getElementById("score").innerText =
+        type.toUpperCase() + " Level: " + score + "%";
+
+    let exercise = "";
+
+    if (score < 30) {
+        exercise = "You're doing well. Maintain healthy habits.";
+    } else if (score < 60) {
+        exercise = "Try breathing exercises and regular walks.";
+    } else {
+        exercise = "Consider meditation and talking to a counselor.";
+    }
+
+    document.getElementById("exercise").innerText = exercise;
+</script>
+</body>
+</html>
